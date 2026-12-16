@@ -148,7 +148,7 @@ func passlibHash(name string, algo hashAlgo, secret, salt, saltSize, rounds, ide
 	// .hash(secret)
 	pw, ok := asString(secret)
 	if !ok {
-		return nil, fmt.Errorf("secret must be unicode or bytes, not %s", passlibTypeName(secret, secretFromVar))
+		return nil, fmt.Errorf("secret must be str or bytes, not %s", passlibTypeName(secret, secretFromVar))
 	}
 	if name == "md5_crypt" {
 		return md5Crypt(pw, saltStr), nil
@@ -388,7 +388,7 @@ func passlibBcrypt(secret, salt, saltSize, rounds, ident any, secretFromVar bool
 	}
 	pw, ok := asString(secret)
 	if !ok {
-		return nil, fmt.Errorf("secret must be unicode or bytes, not %s", passlibTypeName(secret, secretFromVar))
+		return nil, fmt.Errorf("secret must be str or bytes, not %s", passlibTypeName(secret, secretFromVar))
 	}
 	b := []byte(pw)
 	if strings.IndexByte(pw, 0) >= 0 {
@@ -405,6 +405,9 @@ func passlibBcrypt(secret, salt, saltSize, rounds, ident any, secretFromVar bool
 			end++
 		}
 		b = b[:end]
+	} else if len(b) > 72 {
+		// The bcrypt package refuses what it would silently truncate.
+		return nil, could("password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])")
 	}
 	return bcryptCrypt(b, identStr, saltStr, int(cost)), nil
 }

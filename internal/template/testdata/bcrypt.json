@@ -61,7 +61,8 @@
   "rounds": 4,
   "ident": null,
   "salt_size": null,
-  "hash": "$2b$04$abcdefghijklmnopqrstuubzadhGtS2zEF.gu0yd0opP6cVzb.e0i"
+  "error": "Could not hash the secret: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])",
+  "cause": "password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])"
  },
  {
   "password": "a\u0000b",
@@ -134,7 +135,8 @@
   "rounds": 4,
   "ident": null,
   "salt_size": null,
-  "hash": "$2b$04$abcdefghijklmnopqrstuubzadhGtS2zEF.gu0yd0opP6cVzb.e0i"
+  "error": "Could not hash the secret: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])",
+  "cause": "password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])"
  },
  {
   "password": "a\u0000b",
@@ -207,7 +209,8 @@
   "rounds": 4,
   "ident": null,
   "salt_size": null,
-  "hash": "$2b$04$ABCDEFGHIJKLMNOPQRSTU.dmI92loUaaCm/USi7VdDoxL2aHpTjXK"
+  "error": "Could not hash the secret: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])",
+  "cause": "password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])"
  },
  {
   "password": "a\u0000b",
@@ -280,7 +283,8 @@
   "rounds": 4,
   "ident": null,
   "salt_size": null,
-  "hash": "$2b$04$./0123456789ABCDEFGHI..jhvl7otbHz7myf85jFmj/1UC0exOL."
+  "error": "Could not hash the secret: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])",
+  "cause": "password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])"
  },
  {
   "password": "a\u0000b",
@@ -353,7 +357,8 @@
   "rounds": 4,
   "ident": null,
   "salt_size": null,
-  "hash": "$2b$04$abcdefghijklmnopqrstuubzadhGtS2zEF.gu0yd0opP6cVzb.e0i"
+  "error": "Could not hash the secret: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])",
+  "cause": "password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])"
  },
  {
   "password": "a\u0000b",
@@ -685,7 +690,7 @@
   "rounds": 4,
   "ident": null,
   "salt_size": null,
-  "hash": "$2b$04$ENCk6s9ju7vXHV7AkTUUGOnJmG/oEJkRt5aPkcyswjIM2nMQX1hVO"
+  "hash": "$2b$04$FMH3l97VjrG4i5791n5Mx.b5Lk1hvnOYKDDgHTjIEzWZrOWKGfGHW"
  },
  {
   "password": "",
@@ -693,7 +698,7 @@
   "rounds": 4,
   "ident": null,
   "salt_size": null,
-  "hash": "$2b$04$sFUWxG9HvmhPJCLY6FpNpeBvXuc3KWo0gC63mOUxR5HcURvCtU5Cy"
+  "hash": "$2b$04$T9THRuG23vlUZybiC.dKRuSo6DQGvdZV9ulucQyfuTrE6rjiitKfi"
  },
  {
   "password": "mypassword",
@@ -701,7 +706,7 @@
   "rounds": 4,
   "ident": null,
   "salt_size": null,
-  "hash": "$2b$04$mrzstAXCXnBbg/rP52YG7.y.97h0P8U1WG/t7lQm6ybVt9BSjftKK"
+  "hash": "$2b$04$3SMIy0qDLvtjnePVxBXy2ev5iQ3ZoSBCEeffqVkL2fL1T8QYUjnqO"
  },
  {
   "password": "s3cr3t!",
@@ -709,7 +714,7 @@
   "rounds": 4,
   "ident": null,
   "salt_size": null,
-  "hash": "$2b$04$ThkoMS8DkTF68V3UaLuOUOLXS0kYnJ1ltGmPjvLntLGxZjoriNfUS"
+  "hash": "$2b$04$Zx3SlrQkOyESCvU1gjY7EuwRnRfUDdboyv6231DUVIX9uJLkUYary"
  },
  {
   "password": "ünïcødé",
@@ -717,7 +722,7 @@
   "rounds": 4,
   "ident": null,
   "salt_size": null,
-  "hash": "$2b$04$Nh55aTZRsndIMl9XKTjb.e7Ux8ux6DWtKZ1Q2CtBc2wgfyAxX2A.m"
+  "hash": "$2b$04$.o32xTHjZZJH6wY88UD6CuyYAlcJH6/p4GtXb/W.5WBaGJUGhFOUW"
  },
  {
   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -725,7 +730,7 @@
   "rounds": 4,
   "ident": null,
   "salt_size": null,
-  "hash": "$2b$04$8pmm3NASyuZHcwnCDQc8XuGY7Gl4IaCfWSP9WAMg5e0PBB4pbFpaC"
+  "hash": "$2b$04$wRrWHKD0tKLDAFFjdVntve73IKRtbSMnJBN6jxR0NCy2iOsPGNGxi"
  },
  {
   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -733,7 +738,7 @@
   "rounds": 4,
   "ident": null,
   "salt_size": null,
-  "hash": "$2b$04$2jGlu5Q7SYywmqeqY65vsuQEX8G3WlfM5Gf5HURbNc0tSXpXz6.Qi"
+  "hash": "$2b$04$iSKST3REqoM4xmXBo.a65umnIkhA7UDMP.31C0OqdSerCtAMvbo9O"
  },
  {
   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -741,7 +746,8 @@
   "rounds": 4,
   "ident": null,
   "salt_size": null,
-  "hash": "$2b$04$xpPoBCAM/U36BUGRB6yTbeZJr1BCEZxmGFx2PjDbI0iVCveekq/UK"
+  "error": "Could not hash the secret: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])",
+  "cause": "password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])"
  },
  {
   "password": "a\u0000b",
