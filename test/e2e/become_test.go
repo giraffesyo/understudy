@@ -58,7 +58,7 @@ func runBecome(t *testing.T, port, hostVars, playbookSrc string) (string, int) {
 
 func TestBecomeSu(t *testing.T) {
 	port := startBecomeContainer(t, "understudy-e2e-su", `FROM ubuntu:24.04
-RUN apt-get update && apt-get install -y openssh-server && mkdir /run/sshd && \
+RUN apt-get -o Acquire::Retries=3 update && apt-get -o Acquire::Retries=3 install -y openssh-server && mkdir /run/sshd && \
     useradd -m -s /bin/bash `+testUser+` && echo '`+testUser+`:`+testPass+`' | chpasswd && \
     echo 'root:`+rootPass+`' | chpasswd
 EXPOSE 22

@@ -68,10 +68,22 @@ func dockerBuild(t *testing.T, repo, dockerfile string, extra map[string][]byte)
 		}
 	}
 	tag := repo + ":" + hex.EncodeToString(h.Sum(nil))[:16]
-	if out, err := exec.Command("docker", "build", "-q", "-t", tag, dir).CombinedOutput(); err != nil {
-		t.Fatalf("docker build %s: %v\n%s", repo, err, out)
+	// Plain progress: the output is only shown when the build fails, and it
+	// carries apt's or dnf's own error, which -q drops.
+	if out, err := exec.Command("docker", "build", "--progress=plain", "-t", tag, dir).CombinedOutput(); err != nil {
+		t.Fatalf("docker build %s: %v\n%s", repo, err, tailLines(out, 40))
 	}
 	return tag
+}
+
+// tailLines keeps the last n lines of a command's output, for failure
+// messages: the end of a long log is where the error is.
+func tailLines(out []byte, n int) string {
+	lines := strings.Split(strings.TrimRight(string(out), "\n"), "\n")
+	if len(lines) > n {
+		lines = lines[len(lines)-n:]
+	}
+	return strings.Join(lines, "\n")
 }
 
 // dockerRun starts a detached container named dockerName(base) (removed at

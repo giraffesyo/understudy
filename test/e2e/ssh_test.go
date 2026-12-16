@@ -47,7 +47,7 @@ func startSSHContainer(t *testing.T) (name, port string) {
 }
 
 const sshDockerfile = `FROM ubuntu:24.04
-RUN apt-get update && apt-get install -y openssh-server sudo && \
+RUN apt-get -o Acquire::Retries=3 update && apt-get -o Acquire::Retries=3 install -y openssh-server sudo && \
     mkdir /run/sshd && \
     useradd -m -s /bin/bash ` + testUser + ` && echo '` + testUser + `:` + testPass + `' | chpasswd && \
     echo '` + testUser + ` ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/` + testUser + `
