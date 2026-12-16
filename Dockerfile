@@ -7,7 +7,7 @@
 # delegate_to: localhost), `pipe` lookups and ProxyCommand run through
 # /bin/sh, which distroless/static lacks. Alpine's base has /bin/sh and the
 # CA bundle and nothing else of note. Pinned by digest (dependabot bumps it).
-FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 ARG TARGETPLATFORM
 COPY $TARGETPLATFORM/understudy /usr/bin/understudy
