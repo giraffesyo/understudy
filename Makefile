@@ -16,7 +16,7 @@ VERSION_LDFLAGS := -X github.com/giraffesyo/understudy/internal/cli.version=$(VE
 # keep in step with `builds` in .goreleaser.yaml.
 RELEASE_PLATFORMS := linux/amd64 linux/arm64 darwin/amd64 darwin/arm64
 
-.PHONY: build agents test test-fips test-e2e test-golden depcheck cross clean
+.PHONY: build agents test test-fips test-e2e test-golden depcheck modage cross clean
 
 build: agents
 	$(GO) build -trimpath -ldflags="$(VERSION_LDFLAGS)" -o $(BIN)/understudy ./cmd/understudy
@@ -30,6 +30,11 @@ agents: depcheck
 
 depcheck:
 	$(GO) run ./tools/depcheck ./cmd/agent
+
+# No module younger than a day (dependabot's cooldown), wherever the bump
+# came from: a manual update skips dependabot's.
+modage:
+	$(GO) run ./tools/modage
 
 test:
 	$(GO) test ./...

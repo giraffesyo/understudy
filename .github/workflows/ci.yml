@@ -41,6 +41,8 @@ jobs:
           cache-key: lint
       - name: go mod verify
         run: go mod verify
+      - name: modage (no module younger than a day)
+        run: make modage
       - name: gofmt
         run: |
           unformatted=$(gofmt -l .)
