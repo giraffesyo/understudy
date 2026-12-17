@@ -17,11 +17,11 @@
 #     --exclude-newer "$(python3 -c 'import datetime; print((datetime.datetime.now(datetime.UTC) - datetime.timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ"))')" \
 #     requirements.in -o requirements.txt
 ansible-core==2.21.7
-ansible==14.6.0
+ansible==14.7.0
 passlib==1.9.6
 bcrypt==5.1.0
 dnspython==2.9.2
 # cryptography (ansible-core's dependency): 51 deprecates DSA with a warning
 # at import, which ansible-core's ssh agent triggers on every command's
 # stderr. Hold it at 50 until ansible-core filters that.
-cryptography==50.0.2
+cryptography==51.0.1
