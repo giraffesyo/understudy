@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.5](https://github.com/giraffesyo/understudy/compare/v0.2.4...v0.2.5) (2026-12-17)
+
+
+### Bug Fixes
+
+* **deps:** update all dependencies ([#35](https://github.com/giraffesyo/understudy/issues/35)) ([077fa0e](https://github.com/giraffesyo/understudy/commit/077fa0e84d63c619b8c778648c25ea0791f0d6a6))
+
 ## [0.2.4](https://github.com/giraffesyo/understudy/compare/v0.2.3...v0.2.4) (2026-11-02)
 
 
