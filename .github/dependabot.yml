@@ -62,6 +62,11 @@ updates:
     groups:
       golden-ansible:
         patterns: ["*"]
+    ignore:
+      # 51 warns on the DSA import ansible-core's ssh agent makes, on every
+      # command's stderr; requirements.in holds it at 50 until ansible-core
+      # filters that.
+      - dependency-name: cryptography
     commit-message:
       prefix: test
       include: scope
