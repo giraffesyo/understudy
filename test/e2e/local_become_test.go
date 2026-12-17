@@ -35,7 +35,7 @@ func startLocalBecomeContainer(t *testing.T) string {
 	// The image carries no understudy build (each worktree has its own);
 	// the binary is copied into this process's container instead.
 	dockerfile := `FROM ubuntu:24.04
-RUN apt-get update && apt-get install -y sudo acl && \
+RUN apt-get -o Acquire::Retries=3 update && apt-get -o Acquire::Retries=3 install -y sudo acl && \
     useradd -m -s /bin/bash nopw && useradd -m -s /bin/bash pw && echo 'pw:pwpass' | chpasswd && \
     echo 'root:` + rootPass + `' | chpasswd && \
     echo 'nopw ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/nopw && echo 'pw ALL=(ALL) ALL' > /etc/sudoers.d/pw

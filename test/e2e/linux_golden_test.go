@@ -50,7 +50,7 @@ const lgRockyAccount = "usermod -p '*' " + lgUser + " && chage -I -1 -m 0 -M 999
 // current openssh-server that dnf installs over them.
 var lgImages = map[string]string{
 	"ubuntu": `FROM ubuntu:24.04
-RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y openssh-server sudo python3 git && \
+RUN apt-get -o Acquire::Retries=3 update && DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y openssh-server sudo python3 git && \
     mkdir -p /run/sshd && ssh-keygen -A && \
     useradd -m -s /bin/bash ` + lgUser + ` && \
     echo '` + lgUser + ` ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/` + lgUser + `

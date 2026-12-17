@@ -380,9 +380,11 @@ func isMergeKey(k *Node) bool {
 }
 
 // flatten returns a mapping's key/value nodes with merge keys expanded as
-// PyYAML's flatten_mapping does: the merged pairs come first (for a list of
-// sources, later sources first, so earlier ones win), then the mapping's own
-// pairs, so its own keys override merged ones.
+// PyYAML's flatten_mapping does: of several merge keys in one mapping only
+// the last is honoured (6.0.5), each merged key is taken from the first
+// source that has it (for a list of sources, later sources first, so
+// earlier ones win), and the merged pairs come first, then the mapping's
+// own pairs, so its own keys override merged ones.
 func (n *Node) flatten() ([]*Node, error) { return n.flattenIn(map[*Node]bool{}) }
 
 // flattenIn is flatten with the mappings being flattened: one that merges
@@ -393,11 +395,31 @@ func (n *Node) flattenIn(active map[*Node]bool) ([]*Node, error) {
 	}
 	active[n] = true
 	defer delete(active, n)
+	// PyYAML collects a mapping's merge keys in a dict keyed by the key's
+	// value, so of several "<<" pairs only the last one's sources merge.
+	last := -1
+	for i := 0; i+1 < len(n.Content); i += 2 {
+		if isMergeKey(n.Content[i].resolveAlias()) {
+			last = i
+		}
+	}
 	var merge, own []*Node
+	seen := map[*Node]bool{}
+	add := func(pairs []*Node) {
+		for i := 0; i+1 < len(pairs); i += 2 {
+			if !seen[pairs[i]] {
+				seen[pairs[i]] = true
+				merge = append(merge, pairs[i], pairs[i+1])
+			}
+		}
+	}
 	for i := 0; i+1 < len(n.Content); i += 2 {
 		key, value := n.Content[i].resolveAlias(), n.Content[i+1]
 		if !isMergeKey(key) {
 			own = append(own, n.Content[i], value)
+			continue
+		}
+		if i != last {
 			continue
 		}
 		switch v := value.resolveAlias(); v.Kind {
@@ -406,7 +428,7 @@ func (n *Node) flattenIn(active map[*Node]bool) ([]*Node, error) {
 			if err != nil {
 				return nil, err
 			}
-			merge = append(merge, sub...)
+			add(sub)
 		case SequenceNode:
 			var submerge [][]*Node
 			for _, item := range v.Content {
@@ -421,7 +443,7 @@ func (n *Node) flattenIn(active map[*Node]bool) ([]*Node, error) {
 				submerge = append(submerge, sub)
 			}
 			for i := len(submerge) - 1; i >= 0; i-- {
-				merge = append(merge, submerge[i]...)
+				add(submerge[i])
 			}
 		default:
 			return nil, n.mappingErr(fmt.Sprintf("expected a mapping or list of mappings for merging, but found %s", kindName(v.Kind)), value)

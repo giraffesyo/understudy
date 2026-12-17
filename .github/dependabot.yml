@@ -1,7 +1,8 @@
 version: 2
 
 # Weekly, one grouped PR per ecosystem, against the default branch (canary);
-# a release must be a week old before it is proposed (cooldown).
+# a release must be a day old before it is proposed (cooldown), the same age
+# tools/modage holds go.mod to.
 # Commit prefixes are Conventional Commits types, so release-please files
 # them: Go module bumps ship in the binary (fix(deps), a changelog entry);
 # workflow and golden-suite bumps do not (ci(deps), test(deps), hidden).
@@ -11,7 +12,7 @@ updates:
     schedule:
       interval: weekly
     cooldown:
-      default-days: 7
+      default-days: 1
     groups:
       go-modules:
         patterns: ["*"]
@@ -26,7 +27,7 @@ updates:
     schedule:
       interval: weekly
     cooldown:
-      default-days: 7
+      default-days: 1
     groups:
       github-actions:
         patterns: ["*"]
@@ -41,7 +42,7 @@ updates:
     schedule:
       interval: weekly
     cooldown:
-      default-days: 7
+      default-days: 1
     groups:
       docker-base:
         patterns: ["*"]
@@ -57,7 +58,7 @@ updates:
     schedule:
       interval: weekly
     cooldown:
-      default-days: 7
+      default-days: 1
     groups:
       golden-ansible:
         patterns: ["*"]

@@ -34,7 +34,7 @@ func myDocker(t *testing.T, args ...string) string {
 	t.Helper()
 	out, err := exec.Command("docker", args...).CombinedOutput()
 	if err != nil {
-		t.Fatalf("docker %s: %v\n%s", strings.Join(args, " "), err, out)
+		t.Fatalf("docker %s: %v\n%s", strings.Join(args, " "), err, tailLines(out, 40))
 	}
 	return string(out)
 }
@@ -51,13 +51,13 @@ func startMySQLEnv(t *testing.T) (port, key string) {
 	}
 	dir := t.TempDir()
 	dockerfile := `FROM ubuntu:24.04
-RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+RUN apt-get -o Acquire::Retries=3 update && DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
       openssh-server sudo python3 python3-pymysql python3-cryptography mariadb-server mariadb-client gzip && \
     mkdir /run/sshd && useradd -m -s /bin/bash ` + myUser + ` && \
     echo '` + myUser + ` ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/` + myUser + `
 CMD ["sh", "-c", "service mariadb start && exec /usr/sbin/sshd -D"]`
 	os.WriteFile(filepath.Join(dir, "Dockerfile"), []byte(dockerfile), 0o644)
-	myDocker(t, "build", "-q", "-t", myTarget+"-img", dir)
+	myDocker(t, "build", "--progress=plain", "-t", myTarget+"-img", dir)
 
 	key = filepath.Join(dir, "id_ed25519")
 	if out, err := exec.Command("ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-f", key).CombinedOutput(); err != nil {

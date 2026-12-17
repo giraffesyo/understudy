@@ -815,7 +815,7 @@ func (g *gitRun) getRemoteHead(dest, version, remote string, bare bool, origRepo
 			cmd = fmt.Sprintf("%s ls-remote %s -h HEAD", g.gitPath, remote)
 		} else {
 			head := g.getHeadBranch(dest, remote, bare)
-			cmd = fmt.Sprintf("%s ls-remote %s -h refs/heads/%s", g.gitPath, remote, head)
+			cmd = fmt.Sprintf("%s ls-remote %s -h -- %s", g.gitPath, remote, shlexQuote("refs/heads/"+head))
 		}
 	case g.isRemoteBranch(dest, remote, version):
 		cmd = fmt.Sprintf("%s ls-remote %s -h refs/heads/%s", g.gitPath, remote, version)
@@ -943,6 +943,10 @@ func (g *gitRun) getHeadBranch(dest, remote string, bare bool) string {
 		headfile = pyJoin(pyJoin(pyJoin(pyJoin(repoPath, "refs"), "remotes"), remote), "HEAD")
 	}
 	branch, _ := headSplitter(headfile, remote)
+	if strings.HasPrefix(branch, "-") {
+		// ansible-core 2.21.6: a branch name that could be taken for an option
+		g.failOnly(fmt.Sprintf("Invalid branch name (%s) from %s in %s", branch, headfile, remote), nil)
+	}
 	return branch
 }
 
@@ -1135,37 +1139,39 @@ func (g *gitRun) setRemoteBranch(dest, remote, version string, depth int) {
 }
 
 func (g *gitRun) switchVersion(dest, remote, version string, verifyCommit bool, depth int, gpgAllowlist []string) {
-	var cmd, branch string
+	var cmd []string
+	var branch string
 	if version == "HEAD" {
 		branch = g.getHeadBranch(dest, remote, false)
-		rc, out, errOut := g.runStr(fmt.Sprintf("%s checkout --force %s", g.gitPath, branch), dest)
+		rc, out, errOut := g.run([]string{g.gitPath, "checkout", "--force", branch}, dest)
 		if rc != 0 {
-			g.failOnly("Failed to checkout branch "+branch, map[string]any{"stdout": out, "stderr": errOut, "rc": int64(rc)})
+			g.failOnly("Failed to checkout branch "+branch+" HEAD", map[string]any{"stdout": out, "stderr": errOut, "rc": int64(rc)})
 		}
-		cmd = fmt.Sprintf("%s reset --hard %s/%s --", g.gitPath, remote, branch)
+		cmd = []string{g.gitPath, "reset", "--hard", shlexQuote(remote + "/" + branch)}
 	} else if g.isRemoteBranch(dest, remote, version) {
+		rv := remote + "/" + version
 		if depth != 0 && !g.isLocalBranch(dest, version) {
 			g.setRemoteBranch(dest, remote, version, depth)
 		}
 		if !g.isLocalBranch(dest, version) {
-			cmd = fmt.Sprintf("%s checkout --track -b %s %s/%s", g.gitPath, version, remote, version)
+			cmd = []string{g.gitPath, "checkout", "--track", "-b", version, rv}
 		} else {
-			rc, out, errOut := g.runStr(fmt.Sprintf("%s checkout --force %s", g.gitPath, version), dest)
+			rc, out, errOut := g.run([]string{g.gitPath, "checkout", "--force", version}, dest)
 			if rc != 0 {
 				g.failOnly("Failed to checkout branch "+version, map[string]any{"stdout": out, "stderr": errOut, "rc": int64(rc)})
 			}
-			cmd = fmt.Sprintf("%s reset --hard %s/%s", g.gitPath, remote, version)
+			cmd = []string{g.gitPath, "reset", "--hard", rv}
 		}
 	} else {
-		cmd = fmt.Sprintf("%s checkout --force %s", g.gitPath, version)
+		cmd = []string{g.gitPath, "checkout", "--force", version}
 	}
-	rc, out, errOut := g.runStr(cmd, dest)
+	rc, out, errOut := g.run(cmd, dest)
 	if rc != 0 {
 		what := "Failed to checkout " + version
 		if version == "HEAD" {
 			what = "Failed to checkout branch " + branch
 		}
-		g.failOnly(what, map[string]any{"stdout": out, "stderr": errOut, "rc": int64(rc), "cmd": cmd})
+		g.failOnly(what, map[string]any{"stdout": out, "stderr": errOut, "rc": int64(rc), "cmd": anyList(cmd)})
 	}
 	if verifyCommit {
 		g.verifyCommitSign(dest, version, gpgAllowlist)
